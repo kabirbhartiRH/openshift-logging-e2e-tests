@@ -170,8 +170,13 @@ export LOGGING_TEST_VERSION=6.7
 ```
 
 - **Unset** — version-gated tests run without restriction (local convenience default).
-- **Set** — tests call `helpers.SkipIfLoggingVersionLessThan(min)` (from `internal/suite/helpers`) and skip with a message when the value is below `min`. The value must be a bare semver-style version (e.g. `6.7`); it is compared as-is, so `release:`-prefixed values from OpenShift release labels are not valid here.
+- **Set** — tests call one of the helpers below (from `internal/suite/helpers`) and skip with a message when the condition is met. The value must be a bare semver-style version (e.g. `6.7`); it is compared as-is, so `release:`-prefixed values from OpenShift release labels are not valid here.
 - Some tests (e.g. upgrade tests) *require* the variable and fail if it is unset.
+
+| Helper | Skips when |
+|---|---|
+| `helpers.SkipIfLoggingVersionLessThan(min)` | `LOGGING_TEST_VERSION` is set and below `min` — use for tests added in a specific release |
+| `helpers.SkipIfLoggingVersionAtLeast(max)` | `LOGGING_TEST_VERSION` is set and at or above `max` — use for tests that were removed or superseded in a release |
 
 The `make` run targets pass the variable through for you (optional, defaults to empty = no gating):
 
@@ -182,7 +187,11 @@ make run-case CASE=76728 LOGGING_TEST_VERSION=6.5
 To gate a new test, pair the check with a release label constant from `internal/suite/labels`:
 
 ```go
+// Test added in 6.7 — skip on older versions
 helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging67)
+
+// Test valid only up to 6.4 — skip on 6.5 and later
+helpers.SkipIfLoggingVersionAtLeast(labels.ReleaseLogging65)
 ```
 
 ## Object storage of the LokiStack tests with `LOGGING_TEST_STORAGE`

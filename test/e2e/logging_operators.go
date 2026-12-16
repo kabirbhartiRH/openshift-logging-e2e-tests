@@ -20,6 +20,7 @@ import (
 
 	"github.com/openshift/openshift-logging-e2e-tests/internal/lib/clients/aws"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/receivers/elasticsearch"
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -1030,6 +1031,7 @@ var _ = g.Describe("[sig-openshift-logging] Logging NonPreRelease NetworkPolicy"
 	)
 
 	g.BeforeEach(func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging64)
 		loggingBaseDir = testdata.FixturePath("logging")
 		subTemplate = filepath.Join(loggingBaseDir, "subscription", "sub-template.yaml")
 		CLO := SubscriptionObjects{

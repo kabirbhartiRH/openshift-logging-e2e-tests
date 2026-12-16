@@ -23,7 +23,10 @@ const (
 	// Release Labels
 
 	ReleaseLogging60 = "6.0"
+	ReleaseLogging61 = "6.1"
 	ReleaseLogging62 = "6.2"
+	ReleaseLogging63 = "6.3"
+	ReleaseLogging64 = "6.4"
 	ReleaseLogging65 = "6.5"
 	ReleaseLogging66 = "6.6"
 	ReleaseLogging67 = "6.7"

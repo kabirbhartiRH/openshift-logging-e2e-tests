@@ -19,6 +19,7 @@ import (
 	e2eoutput "k8s.io/kubernetes/test/e2e/framework/pod/output"
 
 	"github.com/openshift/openshift-logging-e2e-tests/internal/receivers/elasticsearch"
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -1110,6 +1111,7 @@ retry_max_duration_secs = 30`,
 
 		// port=unknown - no data in BigQuery last 60 days
 		g.It("Author:qitang-Medium-86567-Add custom headers when forwarding to Elasticsearch output.[CLO]", g.Label(labels.ComponentCLO), func() {
+			helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging64)
 			g.By("Create external Elasticsearch instance")
 			esProj := oc.Namespace()
 			ees := elasticsearch.ExternalES{

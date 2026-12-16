@@ -15,6 +15,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	e2e "k8s.io/kubernetes/test/e2e/framework"
 
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -924,6 +925,7 @@ var _ = g.Describe("[sig-openshift-logging] Logging NonPreRelease", func() {
 		})
 		// port=unknown - no data in BigQuery last 60 days
 		g.It("Author:anli-High-81855-Vector forward logs to Splunk - customized source[CLO]", g.Label(labels.ComponentCLO), func() {
+			helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 			oc.SetupProject()
 			splunkProject := oc.Namespace()
 			sp := splunkPodServer{

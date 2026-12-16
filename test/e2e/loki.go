@@ -17,6 +17,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/wait"
 	e2e "k8s.io/kubernetes/test/e2e/framework"
 
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -370,6 +371,7 @@ spec:
 
 		// port=unknown - no data in BigQuery last 60 days
 		g.It("Author:qitang-ConnectedOnly-High-76729-LokiStack 1x.pico Support[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+			helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging61)
 			if !validateInfraAndResourcesForLoki(oc, "18Gi", "9") {
 				g.Skip("Skip this case for the cluster does't have enough resources")
 			}

@@ -16,6 +16,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/wait"
 	e2e "k8s.io/kubernetes/test/e2e/framework"
 
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -150,6 +151,7 @@ use_apiserver_cache = true
 	})
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:anli-High-81398-set collector deamoset affinity/anti-affinity[CLO]", g.Label(labels.ComponentCLO), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		g.By("Create log producer")
 		appProj := oc.Namespace()
 		jsonLogFile := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
@@ -202,6 +204,7 @@ use_apiserver_cache = true
 	})
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:anli-High-81397-set collector deployment affinity/anti-affinity[CLO]", g.Label(labels.ComponentCLO), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		g.By("Create log producer")
 		appProj := oc.Namespace()
 		jsonLogFile := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")

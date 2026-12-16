@@ -32,7 +32,22 @@ func SkipIfLoggingVersionLessThan(minVersion string, args ...any) {
 	if LoggingVersionAtLeast(minVersion) {
 		return
 	}
-	message := fmt.Sprintf("test requires logging %s+, LOGGING_TEST_VERSION=%s", minVersion, os.Getenv(envloggingTestVersion))
+	message := fmt.Sprintf("This test requires Logging %s+, LOGGING_TEST_VERSION=%s", minVersion, os.Getenv(envloggingTestVersion))
+	if len(args) > 0 {
+		if format, ok := args[0].(string); ok {
+			message = fmt.Sprintf(format, args[1:]...)
+		}
+	}
+	Skip(message)
+}
+
+// SkipIfLoggingVersionAtLeast skips the test when LOGGING_TEST_VERSION is set to a
+// version at or above maxVersion. The test is not gated when the variable is unset.
+func SkipIfLoggingVersionAtLeast(maxVersion string, args ...any) {
+	if !LoggingVersionAtLeast(maxVersion) {
+		return
+	}
+	message := fmt.Sprintf("This test is only valid before Logging %s, LOGGING_TEST_VERSION=%s", maxVersion, os.Getenv(envloggingTestVersion))
 	if len(args) > 0 {
 		if format, ok := args[0].(string); ok {
 			message = fmt.Sprintf(format, args[1:]...)

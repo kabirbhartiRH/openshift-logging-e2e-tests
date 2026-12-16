@@ -1043,6 +1043,7 @@ exclude_paths_glob_patterns = ["/var/log/pods/*/*/*.tmp", "/var/log/pods/openshi
 
 		// port=unknown - no data in BigQuery last 60 days
 		g.It("Author:qitang-High-76727-Add stream info to data model viaq[PreMerge][CLO][Serial][Slow]", g.Label(labels.GatePreMerge, labels.ComponentCLO, labels.ExecSerial, labels.ExecSlow), func() {
+			helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging61)
 			multilineLogs := []string{
 				javaExc, complexJavaExc, nestedJavaExc,
 				goExc, goOnGaeExc, goSignalExc, goHTTP,
@@ -4266,6 +4267,7 @@ var _ = g.Describe("[sig-openshift-logging] Logging NonPreRelease - LokiStack wi
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-Critical-76990-Verify that LokiStack provides a default set of otlp configuration[PreMerge][LokiOperator][Serial]", g.Label(labels.GatePreMerge, labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging61)
 		loglabeltemplate := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 
 		compat_otp.By("Create an application")
@@ -4399,6 +4401,7 @@ resource_attributes:
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-Critical-80162-Verify that LokiStack provides a custom set of otlp configuration on global and per tenant with dropping of attributes[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging62)
 		loglabeltemplate := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 
 		compat_otp.By("Create an application")
@@ -4748,6 +4751,7 @@ resource_attributes:
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-High-81978-Verify non-admin users can query with Otel semantic conventions for ViaQ dataModel[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		loglabeltemplate := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 
 		compat_otp.By("Create an application")
@@ -4817,6 +4821,7 @@ resource_attributes:
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-High-82009-Verify non-admin users can query with Otel semantic conventions for Otel dataModel[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		loglabeltemplate := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 
 		compat_otp.By("Create an application")
@@ -4886,6 +4891,7 @@ resource_attributes:
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-High-82010-Verify Loki AlertingRule creation with Otel attribute k8s_namespace_name for namespace matcher[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		jsonLogFile := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 		oc.SetupProject()
 		appProj := oc.Namespace()
@@ -4950,6 +4956,7 @@ resource_attributes:
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-High-83593-Verify Loki AlertingRules can fire when dataModel is Otel[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		jsonLogFile := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 		oc.SetupProject()
 		appProj := oc.Namespace()
@@ -5036,6 +5043,7 @@ resource_attributes:
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:qitang-High-85395-Validate the default maximum request size is set to 3Mi when forwarding to LokiStack with Otel dataModule.[Serial][CLO]", g.Label(labels.ComponentCLO, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging64)
 		jsonLogFile := filepath.Join(loggingBaseDir, "generatelog", "container_json_log_template.json")
 		oc.SetupProject()
 		appProj := oc.Namespace()
@@ -5184,6 +5192,7 @@ var _ = g.Describe("[sig-openshift-logging] Logging NonPreRelease - LokiStack Vi
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-Medium-82043-Configure virtual-host-style of S3 URL for minio buckets used on LokiStack object storage[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 		if compat_otp.IsWorkloadIdentityCluster(oc) {
 			g.Skip("The cluster is a STS/WIF cluster. Skipping case..")
 		}
@@ -5321,6 +5330,7 @@ var _ = g.Describe("[sig-openshift-logging] Logging NonPreRelease - LokiStack Ne
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-High-85643-High-85644-Enable and Disable network policies on an existing instance of LokiStack[PreMerge][LokiOperator][Serial]", g.Label(labels.GatePreMerge, labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging64)
 		s := getStorageType(oc)
 		sc, err := getStorageClassName(oc)
 		if err != nil || len(sc) == 0 {
@@ -5370,6 +5380,7 @@ var _ = g.Describe("[sig-openshift-logging] Logging NonPreRelease - LokiStack Ne
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:kbharti-High-85645-Verify Loki Operator reconciles if network policies are deleted manually[Serial][LokiOperator]", g.Label(labels.ComponentLokiOperator, labels.ExecSerial), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging64)
 		s := getStorageType(oc)
 		sc, err := getStorageClassName(oc)
 		if err != nil || len(sc) == 0 {

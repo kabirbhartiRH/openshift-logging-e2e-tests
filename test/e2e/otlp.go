@@ -12,6 +12,7 @@ import (
 	compat_otp "github.com/openshift/origin/test/extended/util/compat_otp"
 	e2e "k8s.io/kubernetes/test/e2e/framework"
 
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -135,6 +136,7 @@ type = "opentelemetry"`,
 	// author: qitang@redhat.com
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:qitang-ConnectedOnly-High-76728-Add stream info to data model OTEL LokiStack[CLO][Serial][Slow]", g.Label(labels.ComponentCLO, labels.ExecSerial, labels.ExecSlow), func() {
+		helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging61)
 		s := getStorageType(oc)
 		if len(s) == 0 {
 			g.Skip("Current cluster doesn't have a proper object storage for this test!")
@@ -266,7 +268,7 @@ type = "opentelemetry"`,
 
 	// port=unknown - no data in BigQuery last 60 days
 	g.It("Author:qitang-Medium-75351-Tech preview annotation should be enabled when forwarding logs via Otlp[CLO]", g.Label(labels.ComponentCLO), func() {
-		g.Skip("Skip this test because it is no longer supported")
+		helpers.SkipIfLoggingVersionAtLeast(labels.ReleaseLogging65)
 		compat_otp.By("Deploy collector pods")
 		clf := clusterlogforwarder{
 			name:                      "otlp-68961",

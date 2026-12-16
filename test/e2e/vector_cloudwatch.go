@@ -13,6 +13,7 @@ import (
 	e2e "k8s.io/kubernetes/test/e2e/framework"
 
 	"github.com/openshift/openshift-logging-e2e-tests/internal/lib/clients/aws"
+	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/helpers"
 	"github.com/openshift/openshift-logging-e2e-tests/internal/suite/labels"
 	"github.com/openshift/openshift-logging-e2e-tests/test/e2e/testdata"
 )
@@ -499,6 +500,7 @@ ciphersuites = "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1
 		// author qitang@redhat.com
 		// port=unknown - no data in BigQuery last 60 days
 		g.It("Author:qitang-High-81604-Support Multiple CloudWatch Outputs with unique STS Role[CLO]", g.Label(labels.ComponentCLO), func() {
+			helpers.SkipIfLoggingVersionLessThan(labels.ReleaseLogging63)
 			platform := compat_otp.CheckPlatform(oc)
 			if platform != "aws" {
 				g.Skip("Skip for the platform is not AWS.")
